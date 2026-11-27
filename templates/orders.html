@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Orders</h2>
+  <p><a class="btn secondary" href="{{ url_for('index') }}">Back to bookstore</a></p>
+  {% if orders %}
+  <table>
+    <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for o in orders %}
+      <tr>
+        <td><strong>{{ o.code }}</strong><br><span class="help">#{{ o.id }} &middot; {{ o.created }}</span></td>
+        <td>{{ o.customer }}<br><span class="help">{{ o.email }}</span></td>
+        <td>{% for i in o['items'] %}{{ i.title }} x{{ i.qty }}<br>{% endfor %}</td>
+        <td><span class="num">{{ o.total }}</span></td>
+        <td><span class="badge {{ 'green' if o.status == 'delivered' else 'amber' if o.status in ('placed', 'shipped') else 'red' }}">{{ o.status }}</span></td>
+        <td>
+          <form method="post" action="{{ url_for('order_status', order_id=o.id) }}">
+            <select name="status">
+              {% for s in order_statuses %}<option value="{{ s }}" {{ 'selected' if o.status == s else '' }}>{{ s }}</option>{% endfor %}
+            </select>
+            <button class="btn small" type="submit">Update</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No orders yet. Add books to the cart and check out.</p>
+  {% endif %}
+</div>
+{% endblock %}

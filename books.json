@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "created": "2026-11-20",
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "category": "Technology",
+    "price": 4500,
+    "stock": 12,
+    "isbn": "9780132350884"
+  },
+  {
+    "id": 2,
+    "created": "2026-11-20",
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "category": "Fiction",
+    "price": 1200,
+    "stock": 25,
+    "isbn": "9780062315007"
+  },
+  {
+    "id": 3,
+    "created": "2026-11-20",
+    "title": "A Brief History of Time",
+    "author": "Stephen Hawking",
+    "category": "Science",
+    "price": 1800,
+    "stock": 8,
+    "isbn": "9780553380163"
+  },
+  {
+    "id": 4,
+    "created": "2026-11-20",
+    "title": "The Tale of Peter Rabbit",
+    "author": "Beatrix Potter",
+    "category": "Children",
+    "price": 650,
+    "stock": 30,
+    "isbn": "9780723247708"
+  },
+  {
+    "id": 5,
+    "created": "2026-11-20",
+    "title": "Sapiens",
+    "author": "Yuval Noah Harari",
+    "category": "History",
+    "price": 2200,
+    "stock": 5,
+    "isbn": "9780062316097"
+  }
+]
